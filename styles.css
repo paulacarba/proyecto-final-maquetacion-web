@@ -1,0 +1,230 @@
+/*NORMALIZACIÓN*/
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /*Mantiene el ancho y el alto a pesar del padding y border*/
+    font-family: "Roboto", sans-serif;
+    list-style: none; /*Quita decoracion de las listas*/
+    text-decoration: none; /*Quita decoracion de los enlaces*/
+    color: white;
+}
+body{
+    background-color: black; /*To do: borrar cuando tengamos el fondo final*/
+}
+header{
+    position: fixed; /*Para que quede fijo en la parte superior*/
+    right: 0;
+    top: 0;
+    z-index: 100; /*Para que quede por encima de otros elementos*/
+    width: 100%;
+    display: flex; /*Los elementos en linea*/
+    align-items: center; /*Centra verticalmente los elementos*/
+    justify-content: space-between; /*Los elementos a los extremos*/
+    padding: 15px 3%;
+    background-color: transparent;
+}
+.logo{
+    font-size: 30px;
+    font-weight: 700;
+}
+.navlist{
+    display: flex; /*Los elementos en linea de la ul*/
+}
+.navlist a{
+    margin-left: 60px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent; /*Subrayado transparente*/
+    transition: all .5s ease; /*Animar todas las caractaeristicas del .navlist a*/ 
+}
+.navlist a:hover{
+    border-bottom: 2px solid white; /*Subrayado blanco al pasar el raton*/
+}
+#menu-icon{
+    display: none; /*Oculto por defecto, solo se verá cuando la página este colapsada horizontalmente*/
+}
+#menu-icon{
+    font-size: 35px;
+    z-index: 101; /*Para que quede por encima del menu o header*/
+    cursor: pointer;/*Aparece la manito cuando paso el cursor por encima*/ 
+}
+#menu-toggle{
+    display: none; /*Oculto por defecto para siempre*/
+}
+.menu-icon-action{
+    display: none;/*Para que no se le pueda hacer click a nada*/
+}
+section{
+    padding: 0 8%; /*Padding horizontal para que no pegue con los bordes*/
+}
+.hero{
+    height: 100%;
+    width: 100%;
+    min-height: 100vh; /*Para que ocupe toda la pantalla*/
+    background: linear-gradient(245.59deg, #31494e 0%, #385e70 25%, #131313 75%); /*Ángulo que va a ser el degrade y luego los números de los colores*/
+    position: relative; /*Para que sea relativa al contenedor padre (nos permite usar top, bottom, left, right)*/
+    display: grid; /*Dos columnaas una para el texto y otro para la imagen*/
+    grid-template-columns: 1fr 1fr;
+    align-items: center; /*Alinea verticalmente el hero*/
+    gap: 2rem; /*Espacio entre las dos columnas*/
+}
+.hero-text h5{
+    font-size: 14px;
+    font-weight: 400px;
+    margin-bottom: 25px;
+}
+.hero-text h1{
+    font-family: 'Roboto Mono', monospace;
+    font-size: 50px;
+    line-height: 1;
+    margin: 0 0 30px;
+}
+.hero-text h4{
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.hero-text p{
+    font-size: 80%;/*80% del comtenedor padre*/
+    margin-bottom: 40px;
+    line-height: 1.9;    
+}
+.hero-img img{
+    width: 450px;
+    margin: 10% 0 0 10%;
+    height: auto;
+    transition: all 5s linear; /*Hace que la transición sea lineal*/
+} 
+.hero-img img:hover{
+    width: 500px;
+    opacity: 0.6;
+}
+.hero-text a{
+    display: inline-block; /*Permite usar ancho y alto*/
+    background-color: #4d4d4d;
+    border: 1px solid transparent;
+    padding: 15px 30px;
+    line-height: 1.4;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 30px;
+    text-transform: uppercase;
+    transition: all .5s ease;
+}
+.hero-text a:hover{
+    background-color: transparent;
+    border: 1px solid white;
+    transform: translateX(8px);
+}
+.hero-text a.web-page{
+    background-color: transparent;
+    border: 1px solid white;
+    margin-left: 20px;
+}
+.hero-text a.web-page i{
+    vertical-align: middle;
+    margin-right: 5px;
+}
+.icons{
+    position: absolute;
+    top: 50vh; /*Mitad de la pantalla*/
+    padding: 0 3%;
+    transform: translateY(-50%);
+}
+.icons i{
+    display: block; /*Cada uno ocupa la totalidad por eso se ponen uno debajo del otro*/
+    margin: 26px 0;
+    font-size: 24px;
+    transition: all .5s ease;
+}
+.icons i:hover{
+    color: #4d4d4d;
+    transform: translatey(-5px);
+}
+.scroll-down{
+    position: absolute;
+    bottom: 6%;
+    right: 3%;
+}
+.scroll-down i{
+    color: whitesmoke;
+    display: block;
+    padding: 12px;
+    font-size: 25px;
+    background-color: #21383d;
+    border-radius: 30px;
+    transition: all .5s ease;
+}
+.scroll-down i:hover{
+    background-color: #4d4d4d;
+    transform: translateY(-5px);
+}
+/*Media queries para que la web sea responsive*/
+@media (max-width:992px){
+    section{
+        padding: 0 3%;
+        transition: .2s;
+    }
+    .hero-text{
+        padding-top: 0;
+    }
+    .hero-img{
+        text-align: center;
+    }
+    .hero-img img{
+        width: 80%;
+        margin: 10% 0 0 10%;
+    }
+    .hero-text p{
+        font-size: 70%;
+    }
+    .icons{
+        display: none; /*Oculto los iconos sociales*/ 
+    }
+    .scroll-down{
+        display: none; /*Oculto el scroll down*/
+    }
+}
+@media (max-width: 888px){
+    .menu-icon-action{
+        display: block; /*Para que se vea el icono del menu*/
+    }
+    .menu-icon{
+        display: block;
+    }
+    .hero-text{
+        text-align: center;
+        padding-top: 100px;
+    }
+    .hero-text a{
+        margin-top: 20px;
+    }
+    .hero-img img{
+        margin: 0;
+    }
+    .hero{
+        height: 100%;
+        gap: 1rem;
+        grid-template-columns: 1fr; /*Una sola columna*/
+    }
+    .navlist{
+        position: absolute;
+        top: 100%;
+        right: -100%; /*Para que quede fuera de la pantalla*/
+        width: 200px;
+        height: 180px;
+        background-color: #021719ef;
+        display: flex;
+        flex-direction: column; /*Los elementos en columna*/
+        align-items: center;
+        padding: 30px 20px;
+        transition: all .5s ease-out;
+    }
+    .navlist a{
+        display: block;
+        margin: 7px 0;
+    }
+    #menu-toggle:checked + label.menu-icon-action + ul{
+        right: 0; /*Cuando el checkbox esté seleccionado, el menu se desplaza a la derecha*/
+    }
+}
